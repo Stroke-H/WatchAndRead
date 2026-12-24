@@ -1,0 +1,21 @@
+[Unit]
+Description=WatchAndRead share pool API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=watchandread
+Group=watchandread
+WorkingDirectory=/opt/watchandread-sharepool
+EnvironmentFile=/etc/watchandread-sharepool.env
+ExecStart=/opt/watchandread-sharepool/.venv/bin/uvicorn app:app --host 127.0.0.1 --port 8080 --proxy-headers --forwarded-allow-ips 127.0.0.1
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

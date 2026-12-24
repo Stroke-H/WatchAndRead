@@ -1,0 +1,130 @@
+name: WatchAndRead
+options:
+  bundleIdPrefix: com.watchandread
+  deploymentTarget:
+    iOS: "17.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    ENABLE_DEBUG_DYLIB: NO
+    SWIFT_ENABLE_EXPLICIT_MODULES: NO
+
+targets:
+  CoreDesignSystem:
+    type: library.static
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Sources/CoreDesignSystem
+
+  CoreStorage:
+    type: library.static
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Sources/CoreStorage
+    dependencies:
+      - target: CoreDesignSystem
+
+  CoreFileIO:
+    type: library.static
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Sources/CoreFileIO
+    dependencies:
+      - target: CoreDesignSystem
+      - target: CoreStorage
+
+  FeatureNovel:
+    type: library.static
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Sources/FeatureNovel
+    dependencies:
+      - target: CoreDesignSystem
+      - target: CoreStorage
+      - target: CoreFileIO
+      - target: FeatureVideo
+
+  FeatureComic:
+    type: library.static
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Sources/FeatureComic
+    dependencies:
+      - target: CoreDesignSystem
+      - target: CoreStorage
+      - target: CoreFileIO
+      - target: FeatureVideo
+
+  FeatureVideo:
+    type: library.static
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Sources/FeatureVideo
+    dependencies:
+      - target: CoreDesignSystem
+      - target: CoreStorage
+      - target: CoreFileIO
+
+  FeatureMusic:
+    type: library.static
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Sources/FeatureMusic
+    dependencies:
+      - target: CoreDesignSystem
+      - target: CoreStorage
+      - target: CoreFileIO
+      - target: FeatureVideo
+
+  WatchAndRead:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Sources/WatchAndReadApp
+    info:
+      path: Sources/WatchAndReadApp/Info.plist
+      properties:
+        CADisableMinimumFrameDurationOnPhone: YES
+        UIBackgroundModes:
+          - audio
+        UIFileSharingEnabled: YES
+        LSSupportsOpeningDocumentsInPlace: YES
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: YES
+          NSAllowsLocalNetworking: YES
+        NSLocalNetworkUsageDescription: 用于在局域网内开启 Wi-Fi 浏览器无线传书传片服务，以及连接家庭 NAS (SMB/WebDAV/FTP) 访问您个人的影音与电子书媒体库。
+        NSPhotoLibraryUsageDescription: 用于从您的系统相册中选择并导入本地个人视频或画册图片进行播放与阅读。
+        UILaunchScreen: {}
+        UIRequiresFullScreen: YES
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    dependencies:
+      - target: CoreDesignSystem
+      - target: CoreStorage
+      - target: CoreFileIO
+      - target: FeatureNovel
+      - target: FeatureComic
+      - target: FeatureVideo
+      - target: FeatureMusic
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.watchandread.app
+        PRODUCT_NAME: WatchAndRead
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_DEBUG_DYLIB: NO
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: Sources/WatchAndReadApp/Info.plist
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: 1.0.0

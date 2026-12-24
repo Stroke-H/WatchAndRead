@@ -1,0 +1,53 @@
+# macOS
+.DS_Store
+._*
+
+# Swift Package Manager / local dependency checkouts
+.build/
+.swiftpm/
+
+# Xcode build products and personal workspace state
+build/
+DerivedData/
+**/xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+*.o
+*.dSYM/
+*.ipa
+*.xcarchive/
+*.xcresult/
+*.log
+
+# Local review snapshots (may include full historical sources and build logs)
+ReviewBackups/
+
+# Local credentials and signing material
+.env
+.env.*
+!.env.example
+*.p12
+*.p8
+*.mobileprovision
+*.provisionprofile
+*.key
+
+# Python API runtime
+__pycache__/
+*.pyc
+.venv/
+
+# Local drafts, scripts, and historical audit reports
+DesignAssets/
+outputs/
+Server/SharePool/phone/README.md
+DEV_PLAN_PROGRESS.md
+PLAYER_LICENSE_ASSESSMENT_2026-10-15.md
+PROJECT_AUDIT_2026-10-14.md
+PROJECT_COMPLIANCE_REVIEW_2026-10-16.md
+PROJECT_REAUDIT_2026-10-15.md
+VIDEO_IMPORT_PLAYER_ROUTING.md
+VIDEO_IMPORT_VALIDATION_2026-10-16.md
+VIDEO_STRATEGY_COMPARISON_INFUSE.md
+
